@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMIT - Nitte Meenakshi Institute of Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --gold: #c8973a;
+    --gold-light: #f0b84a;
+    --white: #ffffff;
+    --off-white: #f8f6f2;
+    --gray: #6b7280;
+    --light-gray: #e5e7eb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--navy);
+    color: #aab4c8;
+    font-size: 12px;
+    padding: 6px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-bar a { color: var(--gold-light); text-decoration: none; margin-left: 16px; font-weight: 500; }
+  .top-bar a:hover { color: white; }
+
+  /* NAVBAR */
+  nav {
+    background: white;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(10,22,40,0.10);
+    position: sticky; top: 0; z-index: 1000;
+    height: 70px;
+  }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light); font-size: 22px; font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text .name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); font-weight: 700; line-height: 1.1; }
+  .logo-text .sub { font-size: 10px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a {
+    color: var(--navy); text-decoration: none; font-size: 13.5px; font-weight: 500;
+    padding: 6px 14px; border-radius: 6px; transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--off-white); color: var(--blue); }
+  .nav-links .cta {
+    background: var(--gold); color: var(--navy); padding: 8px 18px;
+    border-radius: 8px; font-weight: 600;
+  }
+  .nav-links .cta:hover { background: var(--gold-light); color: var(--navy); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(120deg, var(--navy) 0%, var(--blue) 60%, #1e4a8c 100%);
+    min-height: 560px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 60px 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; max-width: 640px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,151,58,0.18); color: var(--gold-light);
+    border: 1px solid rgba(200,151,58,0.35);
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: white; line-height: 1.15; margin-bottom: 18px;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p { color: #aab4c8; font-size: 16px; line-height: 1.7; margin-bottom: 32px; max-width: 500px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 13px 28px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(200,151,58,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,151,58,0.5); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.3); color: white;
+    padding: 13px 28px; border-radius: 8px; font-weight: 500; font-size: 14px;
+    text-decoration: none; transition: border-color .2s, background .2s;
+    backdrop-filter: blur(6px);
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 20px 28px; text-align: center;
+    min-width: 150px;
+  }
+  .stat-card .num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--gold-light); font-weight: 700; }
+  .stat-card .lbl { color: #aab4c8; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold); color: var(--navy);
+    padding: 10px 0; overflow: hidden; position: relative;
+  }
+  .ticker-inner { display: flex; animation: tickerMove 22s linear infinite; white-space: nowrap; }
+  .ticker-inner span { padding: 0 40px; font-size: 13px; font-weight: 600; }
+  .ticker-inner span::before { content: '●'; margin-right: 10px; }
+  @keyframes tickerMove { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* PROGRAMS */
+  .section { padding: 72px 40px; }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 10px; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--navy); }
+  .section-header p { color: var(--gray); font-size: 15px; margin-top: 10px; }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .program-card {
+    border: 1px solid var(--light-gray);
+    border-radius: 14px; padding: 28px 24px;
+    transition: box-shadow .25s, transform .25s, border-color .25s;
+    cursor: pointer;
+    background: white;
+  }
+  .program-card:hover {
+    box-shadow: 0 8px 32px rgba(10,22,40,0.12);
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+  .program-icon { font-size: 32px; margin-bottom: 14px; }
+  .program-card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .program-card .seats {
+    display: inline-block;
+    background: #f0f4ff; color: var(--blue);
+    font-size: 11px; font-weight: 600; border-radius: 20px;
+    padding: 3px 10px; margin-top: 10px;
+  }
+  .program-card p { color: var(--gray); font-size: 13px; line-height: 1.6; }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--navy);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .strip-stat {
+    padding: 40px 20px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .strip-stat:last-child { border-right: none; }
+  .strip-stat .n { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--gold-light); font-weight: 700; }
+  .strip-stat .l { color: #7a8ba8; font-size: 13px; margin-top: 4px; }
+
+  /* NEWS */
+  .news-bg { background: var(--off-white); }
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .news-card {
+    background: white; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(10,22,40,0.06);
+    transition: box-shadow .25s, transform .25s;
+  }
+  .news-card:hover { box-shadow: 0 8px 28px rgba(10,22,40,0.12); transform: translateY(-3px); }
+  .news-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .news-body { padding: 22px; }
+  .news-date { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+  .news-body h3 { font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.4; margin-bottom: 10px; }
+  .news-body p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: #7a8ba8;
+    padding: 52px 40px 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+  .footer-col h4 { color: white; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: #7a8ba8; text-decoration: none; font-size: 13px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-brand p { font-size: 13.5px; line-height: 1.8; margin-bottom: 16px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 20px; text-align: center;
+    font-size: 12px; color: #4a5568;
+  }
+  .contact-item { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; font-size: 13px; }
+  .contact-item span:first-child { color: var(--gold); margin-top: 1px; }
+
+  /* ===================== CHATBOT ===================== */
+  #chat-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: linear-gradient(135deg, #1a3a6b 0%, #0a1628 100%);
+    border: 3px solid var(--gold);
+    box-shadow: 0 6px 24px rgba(10,22,40,0.35), 0 0 0 0 rgba(200,151,58,0.4);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    animation: pulse-ring 2.5s ease-in-out infinite;
+    transition: transform .2s;
+  }
+  #chat-btn:hover { transform: scale(1.08); }
+  #chat-btn svg { width: 30px; height: 30px; fill: var(--gold-light); }
+  @keyframes pulse-ring {
+    0%,100% { box-shadow: 0 6px 24px rgba(10,22,40,0.35), 0 0 0 0 rgba(200,151,58,0.4); }
+    50% { box-shadow: 0 6px 24px rgba(10,22,40,0.35), 0 0 0 10px rgba(200,151,58,0); }
+  }
+
+  /* CHAT POPUP */
+  #chat-popup {
+    position: fixed; bottom: 104px; right: 28px; z-index: 9998;
+    width: 360px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(10,22,40,0.22), 0 2px 8px rgba(10,22,40,0.10);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.85) translateY(30px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+    max-height: 520px;
+  }
+  #chat-popup.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(200,151,58,0.2);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .chat-avatar svg { width: 22px; height: 22px; fill: var(--gold-light); }
+  .chat-header-info { flex: 1; }
+  .chat-header-info .bot-name { color: white; font-size: 14px; font-weight: 600; }
+  .chat-header-info .status { color: #7fe8a0; font-size: 11px; display: flex; align-items: center; gap: 5px; }
+  .status-dot { width: 6px; height: 6px; background: #7fe8a0; border-radius: 50%; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .chat-close {
+    background: rgba(255,255,255,0.1); border: none; color: white;
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .chat-close:hover { background: rgba(255,255,255,0.2); }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 250px; max-height: 310px;
+    background: #f8f9fb;
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+
+  .msg { display: flex; align-items: flex-end; gap: 8px; animation: msgIn .3s ease; }
+  @keyframes msgIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .msg-avatar svg { width: 14px; height: 14px; fill: var(--gold-light); }
+
+  .msg-bubble {
+    max-width: 240px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .msg.bot .msg-bubble {
+    background: white;
+    color: var(--navy);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 6px rgba(10,22,40,0.08);
+  }
+  .msg.user .msg-bubble {
+    background: linear-gradient(135deg, var(--blue), #1e4a8c);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Quick reply chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    background: white; color: var(--blue);
+    border: 1.5px solid var(--blue);
+    border-radius: 20px; padding: 5px 13px;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background .18s, color .18s;
+  }
+  .chip:hover { background: var(--blue); color: white; }
+
+  /* Typing dots */
+  .typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
+  .typing span { width: 7px; height: 7px; background: #b0b8c8; border-radius: 50%; animation: dot-bounce 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot-bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+  .chat-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid var(--light-gray);
+    display: flex; gap: 8px; align-items: center;
+    background: white;
+  }
+  #chat-input {
+    flex: 1; border: 1.5px solid var(--light-gray); border-radius: 22px;
+    padding: 9px 16px; font-size: 13.5px; font-family: 'DM Sans', sans-serif;
+    outline: none; color: var(--navy);
+    transition: border-color .2s;
+  }
+  #chat-input:focus { border-color: var(--blue); }
+  #chat-send {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--blue); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .15s;
+    flex-shrink: 0;
+  }
+  #chat-send:hover { background: var(--navy); transform: scale(1.08); }
+  #chat-send svg { width: 17px; height: 17px; fill: white; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📍 Yelahanka, Bengaluru - 560064, Karnataka, India</span>
+  <div>
+    <a href="#">Admissions 2026-27</a>
+    <a href="#">Parent Portal</a>
+    <a href="#">E-Results</a>
+    <a href="#">Contact Us</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">
+      <span class="name">NMIT</span>
+      <span class="sub">Nitte Meenakshi Institute of Technology</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#">About</a>
+    <a href="#">Programs</a>
+    <a href="#">Research</a>
+    <a href="#">Life@NMIT</a>
+    <a href="#">Placements</a>
+    <a href="#" class="cta">Apply Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🏆 NAAC A+ Accredited · Ranked by QS 2025</span>
+    <h1>Where <span>Excellence</span><br>Meets Innovation</h1>
+    <p>Nitte Meenakshi Institute of Technology — one of Karnataka's premier engineering institutions, shaping future-ready engineers and innovators since 1986.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Explore Admissions</a>
+      <a href="#" class="btn-outline">View Programs</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">58.9L</div>
+      <div class="lbl">Highest Package</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">300+</div>
+      <div class="lbl">Recruiting Companies</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1200+</div>
+      <div class="lbl">Offers Per Year</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Admissions Open 2026-27</span>
+    <span>NAAC A+ Grade Accredited</span>
+    <span>NIRF Ranked Engineering College</span>
+    <span>QS World University Rankings 2025</span>
+    <span>NBA Accredited Programs</span>
+    <span>1200+ Job Offers Per Year</span>
+    <span>Admissions Open 2026-27</span>
+    <span>NAAC A+ Grade Accredited</span>
+    <span>NIRF Ranked Engineering College</span>
+    <span>QS World University Rankings 2025</span>
+    <span>NBA Accredited Programs</span>
+    <span>1200+ Job Offers Per Year</span>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-tag">Academic Offerings</span>
+    <h2>Our Programs</h2>
+    <p>Choose from a wide range of undergraduate, postgraduate, and doctoral programs</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-icon">💻</div>
+      <h3>Computer Science & Engineering</h3>
+      <p>Core computing, algorithms, software systems and engineering fundamentals.</p>
+      <span class="seats">120 Seats (UG) · 18 Seats (PG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">🤖</div>
+      <h3>AI & Machine Learning</h3>
+      <p>Cutting-edge AI, deep learning, neural networks and data-driven solutions.</p>
+      <span class="seats">60 Seats (UG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">📡</div>
+      <h3>Electronics & Communication</h3>
+      <p>Signals, embedded systems, VLSI design and communication technologies.</p>
+      <span class="seats">120 Seats (UG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">✈️</div>
+      <h3>Aeronautical Engineering</h3>
+      <p>Aerospace structures, propulsion, avionics and aerodynamics.</p>
+      <span class="seats">60 Seats (UG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">⚡</div>
+      <h3>Electrical & Electronics Engg.</h3>
+      <p>Power systems, control engineering and smart grid technologies.</p>
+      <span class="seats">60 Seats (UG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">🔩</div>
+      <h3>Mechanical Engineering</h3>
+      <p>Design, manufacturing, thermal systems and industrial engineering.</p>
+      <span class="seats">120 Seats (UG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">🏗️</div>
+      <h3>Civil Engineering</h3>
+      <p>Structural design, construction management and infrastructure planning.</p>
+      <span class="seats">60 Seats (UG) · 18 Seats (PG)</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">📊</div>
+      <h3>MBA & MCA</h3>
+      <p>Business administration and computer applications for postgraduate students.</p>
+      <span class="seats">60 Seats (MBA) · 30 Seats (MCA)</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="strip-stat">
+    <div class="n">35+</div>
+    <div class="l">Years of Excellence</div>
+  </div>
+  <div class="strip-stat">
+    <div class="n">12</div>
+    <div class="l">B.Tech Programs</div>
+  </div>
+  <div class="strip-stat">
+    <div class="n">3000+</div>
+    <div class="l">Students Enrolled</div>
+  </div>
+  <div class="strip-stat">
+    <div class="n">200+</div>
+    <div class="l">Experienced Faculty</div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section class="section news-bg">
+  <div class="section-header">
+    <span class="section-tag">Campus Life</span>
+    <h2>Latest News & Events</h2>
+    <p>Stay updated with what's happening at NMIT</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img">🏆</div>
+      <div class="news-body">
+        <div class="news-date">MAR 2026</div>
+        <h3>NMIT Aeronautical Engineering Chapter Recognized by AeSI</h3>
+        <p>The Student Chapter has achieved official recognition by the Aeronautical Society of India, New Delhi.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img">🥇</div>
+      <div class="news-body">
+        <div class="news-date">JAN 2026</div>
+        <h3>NMIT Student Wins Gold at South Asian Combat Championship 2026</h3>
+        <p>Our student excelled at the international championship, bringing pride to the institution.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img">🚀</div>
+      <div class="news-body">
+        <div class="news-date">JAN 2026</div>
+        <h3>COSMOS Club Secures 2nd Place at National Drone Competition</h3>
+        <p>The Space Robotics Club demonstrated outstanding innovation at the national-level competition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <h4>NMIT</h4>
+      <p>Nitte Meenakshi Institute of Technology is a premier engineering institution in Bengaluru, affiliated with Visvesvaraya Technological University and accredited by NAAC with A+ grade.</p>
+      <div class="contact-item"><span>📞</span><span>+91-81510-04455 / +91-80-22167929</span></div>
+      <div class="contact-item"><span>✉️</span><span>admissions.nmit@nitte.edu.in</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">B.Tech Programs</a></li>
+        <li><a href="#">M.Tech Programs</a></li>
+        <li><a href="#">MBA</a></li>
+        <li><a href="#">MCA</a></li>
+        <li><a href="#">Ph.D</a></li>
+        <li><a href="#">B.Sc Aviation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Admissions</a></li>
+        <li><a href="#">Placements</a></li>
+        <li><a href="#">NIRF</a></li>
+        <li><a href="#">NAAC</a></li>
+        <li><a href="#">Alumni</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Accreditations</h4>
+      <ul>
+        <li><a href="#">NAAC A+ Accredited</a></li>
+        <li><a href="#">NBA Accredited</a></li>
+        <li><a href="#">NIRF Ranked</a></li>
+        <li><a href="#">QS Ranked</a></li>
+        <li><a href="#">VTU Affiliated</a></li>
+        <li><a href="#">AICTE Approved</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Nitte Meenakshi Institute of Technology, Bengaluru. All rights reserved.
+  </div>
+</footer>
+
+<!-- ====== CHATBOT BUTTON ====== -->
+<button id="chat-btn" title="Chat with NMIT Assistant" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1 14H8v-2h3v2zm5 0h-3v-2h3v2zm1-5H7V9h10v2z"/>
+  </svg>
+</button>
+
+<!-- ====== CHATBOT POPUP ====== -->
+<div id="chat-popup">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1 14H8v-2h3v2zm5 0h-3v-2h3v2zm1-5H7V9h10v2z"/></svg>
+    </div>
+    <div class="chat-header-info">
+      <div class="bot-name">NMIT Assistant</div>
+      <div class="status"><span class="status-dot"></span> Online · Ready to help</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+    <button id="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ---- CHATBOT DATA ----
+const SEAT_INFO = {
+  "computer science": { ug: 120, pg: 18, full: "Computer Science & Engineering (CSE)" },
+  "cse": { ug: 120, pg: 18, full: "Computer Science & Engineering (CSE)" },
+  "ai ml": { ug: 60, pg: null, full: "AI & Machine Learning" },
+  "aiml": { ug: 60, pg: null, full: "AI & Machine Learning" },
+  "artificial intelligence": { ug: 60, pg: null, full: "AI & Machine Learning" },
+  "machine learning": { ug: 60, pg: null, full: "AI & Machine Learning" },
+  "aids": { ug: 60, pg: null, full: "AI & Data Science" },
+  "data science": { ug: 60, pg: null, full: "AI & Data Science" },
+  "electronics": { ug: 120, pg: null, full: "Electronics & Communication Engineering (ECE)" },
+  "ece": { ug: 120, pg: null, full: "Electronics & Communication Engineering (ECE)" },
+  "aeronautical": { ug: 60, pg: null, full: "Aeronautical Engineering" },
+  "aerospace": { ug: 60, pg: null, full: "Aeronautical Engineering" },
+  "electrical": { ug: 60, pg: null, full: "Electrical & Electronics Engineering (EEE)" },
+  "eee": { ug: 60, pg: null, full: "Electrical & Electronics Engineering (EEE)" },
+  "mechanical": { ug: 120, pg: null, full: "Mechanical Engineering" },
+  "civil": { ug: 60, pg: 18, full: "Civil Engineering" },
+  "information science": { ug: 60, pg: null, full: "Information Science & Engineering (ISE)" },
+  "ise": { ug: 60, pg: null, full: "Information Science & Engineering (ISE)" },
+  "robotics": { ug: 60, pg: 18, full: "Robotics & Artificial Intelligence" },
+  "csbs": { ug: 60, pg: null, full: "Computer Science & Business Systems (CSBS)" },
+  "vlsi": { ug: 60, pg: null, full: "Electronics Engineering - VLSI Design & Technology" },
+  "mba": { ug: null, pg: 60, full: "MBA (Master of Business Administration)" },
+  "mca": { ug: null, pg: 30, full: "MCA (Master of Computer Applications)" },
+  "mtech": { ug: null, pg: 18, full: "M.Tech Programs (various branches)" },
+};
+
+const QUALIFICATION_ADVICE = {
+  "10th": "For admission to NMIT's B.Tech programs, you need to complete 12th grade (PUC/HSC) with Physics, Chemistry, and Mathematics. Keep studying hard! 📚",
+  "12th": "Great! With 12th (PCM), you're eligible to apply for B.Tech programs at NMIT. You'll need to appear for KCET / JEE Main / COMEDK UGET for admission. Your PCM marks and rank will determine branch allocation. 🎓",
+  "puc": "With PUC (Physics, Chemistry, Math), you are eligible for B.Tech admissions at NMIT. Apply through KCET / COMEDK / JEE Main. 🎓",
+  "diploma": "Diploma holders can apply for Lateral Entry into B.Tech 2nd year at NMIT. You need a minimum of 45% marks in your diploma. 🎓",
+  "btech": "With a B.Tech degree, you're eligible for M.Tech, MBA, or MCA programs at NMIT. For M.Tech, GATE score is preferred. For MBA, CAT/MAT/CMAT scores are considered. 🏛️",
+  "be": "With a B.E. degree, you can apply for M.Tech, MBA, or MCA at NMIT. GATE scores are preferred for M.Tech admissions. 🏛️",
+  "graduate": "As a graduate, you can pursue M.Tech, MBA, or MCA at NMIT depending on your undergraduate specialization. 🏛️",
+};
+
+// State
+let chatOpen = false;
+let conversationState = "start"; // start, asked_qual, asked_branch, done
+let userName = "";
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const popup = document.getElementById('chat-popup');
+  if (chatOpen) {
+    popup.classList.add('open');
+    if (document.getElementById('chat-messages').children.length === 0) {
+      initChat();
+    }
+    setTimeout(() => document.getElementById('chat-input').focus(), 350);
+  } else {
+    popup.classList.remove('open');
+  }
+}
+
+function initChat() {
+  setTimeout(() => addBotMessage("👋 Hello! Welcome to <strong>NMIT - Nitte Meenakshi Institute of Technology</strong>!"), 300);
+  setTimeout(() => addBotMessage("I'm your NMIT AI Assistant. I can help you with program information, seat availability, eligibility, admissions, and more. How can I help you today?"), 900);
+  setTimeout(() => {
+    addBotMessage("To get started, could you please tell me your current qualification?");
+    showChips(["10th / SSLC", "12th / PUC", "Diploma", "B.Tech / B.E", "Other"]);
+    conversationState = "asked_qual";
+  }, 1600);
+}
+
+function addBotMessage(html, delay = 0) {
+  const msgs = document.getElementById('chat-messages');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot'; typing.id = 'typing-indicator';
+  typing.innerHTML = `<div class="msg-avatar"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1 14H8v-2h3v2zm5 0h-3v-2h3v2zm1-5H7V9h10v2z"/></svg></div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(typing);
+  scrollBottom();
+
+  return new Promise(resolve => {
+    setTimeout(() => {
+      typing.remove();
+      const msg = document.createElement('div');
+      msg.className = 'msg bot';
+      msg.innerHTML = `<div class="msg-avatar"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm-1 14H8v-2h3v2zm5 0h-3v-2h3v2zm1-5H7V9h10v2z"/></svg></div><div class="msg-bubble">${html}</div>`;
+      msgs.appendChild(msg);
+      scrollBottom();
+      resolve();
+    }, delay + 900);
+  });
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  // Remove chips if any
+  const chips = msgs.querySelector('.chips-row');
+  if (chips) chips.remove();
+  const msg = document.createElement('div');
+  msg.className = 'msg user';
+  msg.innerHTML = `<div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(msg);
+  scrollBottom();
+}
+
+function showChips(options) {
+  const msgs = document.getElementById('chat-messages');
+  const row = document.createElement('div');
+  row.className = 'chips-row msg bot';
+  row.style.flexDirection = 'column';
+  const chips = document.createElement('div');
+  chips.className = 'chips';
+  options.forEach(opt => {
+    const c = document.createElement('button');
+    c.className = 'chip';
+    c.textContent = opt;
+    c.onclick = () => {
+      document.getElementById('chat-input').value = opt;
+      sendMessage();
+    };
+    chips.appendChild(c);
+  });
+  row.appendChild(chips);
+  msgs.appendChild(row);
+  scrollBottom();
+}
+
+function scrollBottom() {
+  const msgs = document.getElementById('chat-messages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function processMessage(input) {
+  const lower = input.toLowerCase().trim();
+
+  // Remove chips
+  const msgs = document.getElementById('chat-messages');
+  const chips = msgs.querySelector('.chips-row');
+  if (chips) chips.remove();
+
+  // Detect qualification
+  if (conversationState === "asked_qual") {
+    conversationState = "asked_branch";
+    let qualReply = "";
+    if (lower.includes("10th") || lower.includes("sslc")) {
+      qualReply = QUALIFICATION_ADVICE["10th"];
+    } else if (lower.includes("diploma")) {
+      qualReply = QUALIFICATION_ADVICE["diploma"];
+    } else if (lower.includes("12th") || lower.includes("puc") || lower.includes("hsc")) {
+      qualReply = QUALIFICATION_ADVICE["12th"];
+    } else if (lower.includes("btech") || lower.includes("b.tech") || lower.includes("b.e") || lower.includes("be") || lower.includes("graduate")) {
+      qualReply = QUALIFICATION_ADVICE["btech"];
+    } else {
+      qualReply = "Thank you for sharing! Based on your qualification, I can help you find the right program at NMIT.";
+    }
+    addBotMessage(qualReply).then(() => {
+      addBotMessage("Which program or branch are you interested in at NMIT?").then(() => {
+        showChips(["CSE", "AI & ML", "ECE", "Aeronautical", "Mechanical", "Civil", "MBA", "MCA", "All Programs"]);
+      });
+    });
+    return;
+  }
+
+  // Check for seat info
+  let seatMatch = null;
+  for (const key of Object.keys(SEAT_INFO)) {
+    if (lower.includes(key)) { seatMatch = SEAT_INFO[key]; break; }
+  }
+
+  if (lower.includes("all program") || lower.includes("all branch") || lower.includes("all seat")) {
+    const allSeats = `Here are all NMIT B.Tech seat details:<br><br>
+    <table style="font-size:12.5px;border-collapse:collapse;width:100%">
+      <tr style="background:#f0f4ff"><th style="padding:6px 8px;text-align:left">Branch</th><th>UG</th><th>PG</th></tr>
+      <tr><td style="padding:5px 8px">CSE</td><td>120</td><td>18</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">AI & ML</td><td>60</td><td>—</td></tr>
+      <tr><td style="padding:5px 8px">AI & Data Science</td><td>60</td><td>—</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">ECE</td><td>120</td><td>—</td></tr>
+      <tr><td style="padding:5px 8px">Aeronautical</td><td>60</td><td>—</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">EEE</td><td>60</td><td>—</td></tr>
+      <tr><td style="padding:5px 8px">Mechanical</td><td>120</td><td>—</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">Civil</td><td>60</td><td>18</td></tr>
+      <tr><td style="padding:5px 8px">ISE</td><td>60</td><td>—</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">CSBS</td><td>60</td><td>—</td></tr>
+      <tr><td style="padding:5px 8px">VLSI</td><td>60</td><td>—</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">Robotics & AI</td><td>60</td><td>18</td></tr>
+      <tr><td style="padding:5px 8px">MBA</td><td>—</td><td>60</td></tr>
+      <tr style="background:#f9fafb"><td style="padding:5px 8px">MCA</td><td>—</td><td>30</td></tr>
+    </table>`;
+    addBotMessage(allSeats).then(() => {
+      addBotMessage("Is there anything else you'd like to know? I can help with eligibility, fees, or admission process! 😊").then(() => {
+        showChips(["Admission Process", "Fees", "Contact NMIT", "More Questions"]);
+      });
+    });
+    return;
+  }
+
+  if (seatMatch) {
+    let reply = `<strong>${seatMatch.full}</strong><br><br>`;
+    if (seatMatch.ug) reply += `📘 <strong>UG (B.Tech):</strong> ${seatMatch.ug} seats<br>`;
+    if (seatMatch.pg) reply += `📗 <strong>PG (M.Tech/MBA/MCA):</strong> ${seatMatch.pg} seats<br>`;
+    reply += `<br>Admissions are through KCET / COMEDK / JEE Main (for B.Tech) and GATE / MAT / CAT (for PG programs).`;
+    addBotMessage(reply).then(() => {
+      addBotMessage("Would you like to know about eligibility criteria, fee structure, or the admission process?").then(() => {
+        showChips(["Eligibility", "Fee Structure", "Admission Process", "Other Branch"]);
+      });
+    });
+    return;
+  }
+
+  // Admission process
+  if (lower.includes("admission") || lower.includes("apply") || lower.includes("process")) {
+    addBotMessage(`<strong>NMIT Admission Process:</strong><br><br>
+    <b>For B.Tech:</b><br>
+    1️⃣ Appear for KCET / COMEDK / JEE Main<br>
+    2️⃣ Register at <a href="https://apply.nitte.edu.in" style="color:#1a3a6b">apply.nitte.edu.in</a><br>
+    3️⃣ Counselling based on merit rank<br>
+    4️⃣ Document verification & fee payment<br><br>
+    <b>For M.Tech:</b> GATE score + interview<br>
+    <b>For MBA:</b> CAT/MAT/CMAT score<br>
+    <b>For MCA:</b> Merit-based + interview`).then(() => {
+      addBotMessage("For more info, call us: <strong>+91-81510-04455</strong> or email: <strong>admissions.nmit@nitte.edu.in</strong> 📞").then(() => {
+        showChips(["Fees", "Eligibility", "Other Question"]);
+      });
+    });
+    return;
+  }
+
+  // Fee
+  if (lower.includes("fee") || lower.includes("cost") || lower.includes("tuition")) {
+    addBotMessage(`<strong>NMIT Approximate Fee Structure:</strong><br><br>
+    📘 <b>B.Tech (per year):</b> ₹1,20,000 – ₹1,60,000<br>
+    📗 <b>M.Tech (per year):</b> ₹80,000 – ₹1,00,000<br>
+    📙 <b>MBA (per year):</b> ₹1,00,000 – ₹1,20,000<br>
+    📕 <b>MCA (per year):</b> ₹80,000 – ₹1,00,000<br><br>
+    Scholarships & fee waivers available for KCET rank holders and SC/ST students. 🎓`).then(() => {
+      addBotMessage("Anything else I can help you with? 😊").then(() => {
+        showChips(["Admission Process", "Seats", "Contact NMIT"]);
+      });
+    });
+    return;
+  }
+
+  // Eligibility
+  if (lower.includes("eligib")) {
+    addBotMessage(`<strong>Eligibility Criteria at NMIT:</strong><br><br>
+    📘 <b>B.Tech:</b> 12th / PUC with PCM, min 45% marks. KCET / JEE Main / COMEDK rank required.<br><br>
+    📗 <b>Lateral Entry (2nd year):</b> Diploma in relevant field with 45%+<br><br>
+    📙 <b>M.Tech:</b> B.E/B.Tech in relevant branch with 50%+. GATE score preferred.<br><br>
+    📕 <b>MBA:</b> Any degree with 50%+. CAT/MAT/CMAT score.<br><br>
+    📓 <b>MCA:</b> Any degree with Mathematics at 10+2 level, 50%+.`).then(() => {
+      addBotMessage("Would you like to know more? I'm here to help! 🙂").then(() => {
+        showChips(["Fee Structure", "Admission Process", "Seats Available"]);
+      });
+    });
+    return;
+  }
+
+  // Contact
+  if (lower.includes("contact") || lower.includes("phone") || lower.includes("email") || lower.includes("address")) {
+    addBotMessage(`<strong>Contact NMIT:</strong><br><br>
+    📍 <b>Address:</b> Yelahanka, Bengaluru - 560064<br>
+    📞 <b>Phone:</b> +91-81510-04455<br>
+    📞 <b>Alt:</b> +91-80-22167929<br>
+    ✉️ <b>Email:</b> admissions.nmit@nitte.edu.in<br>
+    🌐 <b>Website:</b> nitte.edu.in/nmit`).then(() => {
+      showChips(["Admission Process", "Programs", "Other Question"]);
+    });
+    return;
+  }
+
+  // Placement
+  if (lower.includes("placement") || lower.includes("package") || lower.includes("job") || lower.includes("salary")) {
+    addBotMessage(`<strong>NMIT Placement Highlights 2024-25:</strong><br><br>
+    🏆 Highest Package: <b>₹58.93 Lakhs/year</b><br>
+    🏢 Companies Visited: <b>300+</b><br>
+    📋 Offers Per Year: <b>1200+</b><br>
+    🌟 Top Recruiters: Google, Amazon, Infosys, TCS, Wipro, Airbus, ISRO and many more! 🚀`).then(() => {
+      showChips(["Programs", "Admission Process", "Other Question"]);
+    });
+    return;
+  }
+
+  // Hello greetings
+  if (lower.match(/^(hi|hello|hey|namaste|good morning|good afternoon)/)) {
+    addBotMessage("Hello! 👋 Great to hear from you! How can I assist you with NMIT admissions or programs today?").then(() => {
+      showChips(["Programs & Seats", "Admission Process", "Eligibility", "Contact NMIT"]);
+    });
+    return;
+  }
+
+  // Default fallback
+  addBotMessage("I didn't quite catch that! I can help you with:<br>🎓 Programs & seat availability<br>📋 Admission process<br>💰 Fee structure<br>✅ Eligibility criteria<br>📞 Contact information<br><br>What would you like to know?").then(() => {
+    showChips(["Programs & Seats", "Admission Process", "Fees", "Contact NMIT"]);
+  });
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addUserMessage(text);
+  processMessage(text);
+}
+</script>
+</body>
+</html>
